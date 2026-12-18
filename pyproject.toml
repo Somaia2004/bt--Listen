@@ -1,0 +1,31 @@
+[project]
+name = "bt-listen"
+version = "0.1.0"
+description = "Listen to the phone microphone live in a Bluetooth headset"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==1.1.4",
+    "flet-permission-handler==1.1.4",
+    "flet-notifications==1.1.4",
+]
+
+[tool.flet]
+org = "com.example"
+product = "سماعتي"
+artifact = "bt-listen"
+
+[tool.flet.android]
+dependencies = ["pyjnius==1.7.0"]
+
+[tool.flet.android.permission]
+"android.permission.RECORD_AUDIO" = true
+"android.permission.MODIFY_AUDIO_SETTINGS" = true
+"android.permission.WAKE_LOCK" = true
+"android.permission.POST_NOTIFICATIONS" = true
+"android.permission.FOREGROUND_SERVICE" = true
+"android.permission.FOREGROUND_SERVICE_MICROPHONE" = true
+"android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" = true
+
+[tool.flet.android.service."com.dexterous.flutterlocalnotifications.ForegroundService"]
+exported = false
+foregroundServiceType = "microphone"
